@@ -141,11 +141,11 @@ class MaquinaControllerTest {
     }
 
     @Test
-    @DisplayName("PUT /maquinas/{id} deve atualizar a máquina")
+    @DisplayName("PUT /maquinas/alterar/{id} deve atualizar a máquina")
     void atualizarMaquina() throws Exception {
         long id = cadastrarMaquina();
 
-        mockMvc.perform(put("/maquinas/" + id)
+        mockMvc.perform(put("/maquinas/alterar/" + id)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -160,11 +160,11 @@ class MaquinaControllerTest {
     }
 
     @Test
-    @DisplayName("DELETE /maquinas/{id} deve excluir e retornar HTTP 204")
+    @DisplayName("DELETE /maquinas/deletar/{id} deve excluir e retornar HTTP 204")
     void excluirMaquina() throws Exception {
         long id = cadastrarMaquina();
 
-        mockMvc.perform(delete("/maquinas/" + id))
+        mockMvc.perform(delete("/maquinas/deletar/" + id))
                 .andExpect(status().isNoContent());
 
         mockMvc.perform(get("/maquinas/" + id))
