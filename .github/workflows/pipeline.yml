@@ -1,0 +1,49 @@
+name: CI - Monitoramento de Máquinas
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  build-e-testes:
+    name: Build, testes e geração do JAR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Baixar o código-fonte do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar o ambiente Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: 3. Instalar as dependências com Maven
+        run: mvn -B dependency:go-offline
+
+      - name: 4. Compilar a aplicação Spring Boot
+        run: mvn -B compile
+
+      - name: 5. Executar os testes automatizados (JUnit 5 + MockMvc)
+        run: mvn -B test
+
+      - name: 6. Gerar o arquivo JAR
+        run: mvn -B package -DskipTests
+
+      - name: 7. Publicar relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: target/surefire-reports/
+
+      - name: 8. Publicar o JAR gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoramento-maquinas-jar
+          path: target/monitoramento-maquinas.jar
