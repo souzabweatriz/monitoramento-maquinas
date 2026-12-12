@@ -46,7 +46,7 @@
       "request": {
         "method": "PUT",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/maquinas/2",
+        "url": "{{baseUrl}}/maquinas/alterar/2",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"nome\": \"Prensa Hidráulica 02\",\n  \"tipo\": \"Prensa\",\n  \"setor\": \"Estamparia\",\n  \"status\": \"em operação\"\n}",
@@ -98,7 +98,7 @@
     },
     {
       "name": "14 - DELETE Excluir máquina",
-      "request": { "method": "DELETE", "url": "{{baseUrl}}/maquinas/2" }
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/maquinas/deletar/2" }
     },
     {
       "name": "15 - GET Máquina inexistente (404)",

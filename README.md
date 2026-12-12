@@ -50,8 +50,8 @@ monitoramento-maquinas/
 | GET | `/maquinas` | Lista as máquinas cadastradas (RF03) | 200 |
 | GET | `/maquinas/{id}` | Consulta uma máquina | 200, 404 |
 | POST | `/maquinas/cadastro` | Cadastra uma máquina (RF01) | 201, 400 |
-| PUT | `/maquinas/{id}` | Atualiza uma máquina | 200, 400, 404 |
-| DELETE | `/maquinas/{id}` | Exclui a máquina e seus registros de produção | 204, 404 |
+| PUT | `/maquinas/alterar/{id}` (ou `/maquinas/{id}`) | Atualiza uma máquina | 200, 400, 404 |
+| DELETE | `/maquinas/deletar/{id}` (ou `/maquinas/{id}`) | Exclui a máquina e seus registros de produção | 204, 404 |
 | GET | `/maquinas/{id}/historico` | Histórico de produção e consumo, com totais | 200, 404 |
 | GET | `/producao` | Lista os registros de produção (RF04). Filtro opcional: `?maquinaId=1` | 200 |
 | GET | `/producao/{id}` | Consulta um registro de produção | 200, 404 |
