@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Monitoramento de Máquinas - CloudTech",
+    "description": "Testes manuais da API (GET, POST, PUT, DELETE). Importe no Thunder Client: Collections > menu > Import.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "01 - GET Página inicial",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "02 - GET Status",
+      "request": { "method": "GET", "url": "{{baseUrl}}/status" }
+    },
+    {
+      "name": "03 - GET Versão",
+      "request": { "method": "GET", "url": "{{baseUrl}}/versao" }
+    },
+    {
+      "name": "04 - GET Listar máquinas",
+      "request": { "method": "GET", "url": "{{baseUrl}}/maquinas" }
+    },
+    {
+      "name": "05 - POST Cadastrar máquina",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/maquinas/cadastro",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Robô Solda 03\",\n  \"tipo\": \"Robô\",\n  \"setor\": \"Soldagem\",\n  \"status\": \"em operação\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "06 - GET Máquina por ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/maquinas/1" }
+    },
+    {
+      "name": "07 - PUT Atualizar máquina",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/maquinas/2",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Prensa Hidráulica 02\",\n  \"tipo\": \"Prensa\",\n  \"setor\": \"Estamparia\",\n  \"status\": \"em operação\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "08 - POST Registrar produção",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/producao",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 12.5,\n  \"horarioAcionamento\": \"08:30\",\n  \"pecasProduzidas\": 150\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "09 - GET Listar produção",
+      "request": { "method": "GET", "url": "{{baseUrl}}/producao" }
+    },
+    {
+      "name": "10 - GET Produção de uma máquina",
+      "request": { "method": "GET", "url": "{{baseUrl}}/producao?maquinaId=1" }
+    },
+    {
+      "name": "11 - GET Histórico da máquina",
+      "request": { "method": "GET", "url": "{{baseUrl}}/maquinas/1/historico" }
+    },
+    {
+      "name": "12 - PUT Atualizar produção",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/producao/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 14.0,\n  \"horarioAcionamento\": \"09:00\",\n  \"pecasProduzidas\": 180\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "13 - DELETE Excluir produção",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/producao/1" }
+    },
+    {
+      "name": "14 - DELETE Excluir máquina",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/maquinas/2" }
+    },
+    {
+      "name": "15 - GET Máquina inexistente (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/maquinas/999" }
+    }
+  ]
+}
