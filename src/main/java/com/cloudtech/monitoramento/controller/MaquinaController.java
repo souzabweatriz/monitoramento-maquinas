@@ -48,12 +48,12 @@ public class MaquinaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(maquinaService.cadastrar(maquina));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping({"/alterar/{id}", "/{id}"})
     public Maquina atualizar(@PathVariable Long id, @Valid @RequestBody Maquina maquina) {
         return maquinaService.atualizar(id, maquina);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping({"/deletar/{id}", "/{id}"})
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         maquinaService.excluir(id);
         producaoService.excluirPorMaquina(id);
